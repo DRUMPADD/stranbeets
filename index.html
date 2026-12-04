@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGROBEEST | Monitoreo inteligente</title>
+<!-- Mapa y graficas -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+  <h1>AGROBEEST</h1>
+  <p>Sistema de monitoreo agrícola inteligente</p>
+</header>
+
+<main>
+
+  <div class="estado">
+    Estado de conexión:
+    <strong id="estado">Conectando...</strong>
+    <br>
+    Última actualización:
+    <span id="fecha">Esperando datos</span>
+    <br><br>
+    <button onclick="cargarDatos()">Actualizar ahora</button>
+  </div>
+
+  <h2>Monitoreo de sensores</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <small>Humedad del suelo</small>
+      <div class="valor" id="suelo">-- %</div>
+    </div>
+
+    <div class="card">
+      <small>Humedad ambiental</small>
+      <div class="valor" id="humedad">-- %</div>
+    </div>
+
+    <div class="card">
+      <small>Temperatura</small>
+      <div class="valor" id="temperatura">-- °C</div>
+    </div>
+
+    <div class="card">
+      <small>Detección de gas (lectura ADC)</small>
+      <div class="valor" id="gas">--</div>
+    </div>
+
+  </div>
+
+  <h2>Ubicación GPS de AGROBEEST</h2>
+  <div class="card">
+    <p>Latitud: <span id="latitud">--</span></p>
+    <p>Longitud: <span id="longitud">--</span></p>
+    <div id="map"></div>
+  </div>
+
+  <h2>Historial de humedad del suelo</h2>
+  <div class="card">
+    <canvas id="grafica"></canvas>
+  </div>
+
+  <footer>
+    AGROBEEST | Robótica para la agricultura inteligente
+  </footer>
+
+</main>
+<script src="main.js"></script>
+</body>
+</html>
